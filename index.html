@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YouJavu Studio</title>
-<meta name="description" content="YouJavu Studio makes cosy games for phones: Ball Sort Moods, Tile Café Trip and Moods Smash.">
+<meta name="description" content="YouJavu Studio makes cosy games for phones: Ball Sort Moods, Tile Café Trip, Moods Smash, Sand Gates and the Workshop Train.">
 <meta name="theme-color" content="#1c1450">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://youjavu.com/">
 <meta property="og:title" content="YouJavu Studio">
-<meta property="og:description" content="Cosy games with characters you'll love: Ball Sort Moods, Tile Café Trip and Moods Smash.">
-<meta property="og:image" content="https://youjavu.com/img/town/share.jpg">
+<meta property="og:description" content="Cosy games with characters you'll love: Ball Sort Moods, Tile Café Trip, Moods Smash, Sand Gates and the Workshop Train.">
+<meta property="og:image" content="https://youjavu.com/img/town2/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YouJavu Town at night: a ball sort tower, a café and a jar shop under the YouJavu sign">
+<meta property="og:image:alt" content="YouJavu Town at night: a ball sort tower, a café, a sand tower, a jar shop and a little workshop train at the station">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/img/town/he_0_sky.webp" media="(min-width: 701px)">
-<link rel="preload" as="image" href="/img/town/ph_0_sky.webp" media="(max-width: 700px)">
+<link rel="preload" as="image" href="/img/town2/he_0_sky.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="/img/town2/ph_0_sky.webp" media="(max-width: 700px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
@@ -37,35 +37,41 @@
     <p class="kicker">Indie game studio</p>
     <h1>YouJavu Studio</h1>
     <p class="tagline">Cosy games with characters you'll love</p>
+    <a class="btn glow" href="#games">Meet our games</a>
   </div>
 
+  <!-- YOUJAVU TOWN (Astra, Batch W2). Draw order: sky, clouds, ground, inside the sand tower, towers, track, café, shops, moving pieces, train, front flowers -->
   <div class="town" id="town">
     <div class="canvas">
       <div class="layer l0" data-depth="0.1">
-        <picture><source media="(max-width: 700px)" srcset="/img/town/ph_0_sky.webp"><img src="/img/town/he_0_sky.webp" alt="" decoding="async"></picture>
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_0_sky.webp"><img src="/img/town2/he_0_sky.webp" alt="" decoding="async" fetchpriority="high"></picture>
       </div>
       <div class="layer l1" data-depth="0.25">
-        <picture><source media="(max-width: 700px)" srcset="/img/town/ph_1_clouds.webp"><img src="/img/town/he_1_clouds.webp" alt="" decoding="async"></picture>
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_1_clouds.webp"><img src="/img/town2/he_1_clouds.webp" alt="" decoding="async"></picture>
       </div>
-      <div class="layer l2" data-depth="0.5">
-        <picture><source media="(max-width: 700px)" srcset="/img/town/ph_2_tower.webp"><img class="bld" src="/img/town/he_2_tower.webp" alt="" decoding="async"></picture>
-        <picture><source media="(max-width: 700px)" srcset="/img/town/ph_3_track.webp"><img src="/img/town/he_3_track.webp" alt="" decoding="async"></picture>
+      <div class="layer lt" data-depth="0.6">
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_6_ground.webp"><img src="/img/town2/he_6_ground.webp" alt="" decoding="async"></picture>
+        <div class="tower-group under" id="sandUnder" aria-hidden="true">
+          <span class="pic-back"></span><span class="chute-back"></span>
+        </div>
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_2_towers.webp"><img src="/img/town2/he_2_towers.webp" alt="" decoding="async"></picture>
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_3_track.webp"><img src="/img/town2/he_3_track.webp" alt="" decoding="async"></picture>
         <img class="cart" src="/img/town/cart.webp" alt="" decoding="async">
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_4_cafe.webp"><img src="/img/town2/he_4_cafe.webp" alt="" decoding="async"></picture>
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_5_shops.webp"><img src="/img/town2/he_5_shops.webp" alt="" decoding="async"></picture>
+        <div class="tower-group over" id="sandOver" aria-hidden="true"></div>
+        <div class="train" id="train" aria-hidden="true"></div>
+        <div class="puffs" id="puffs" aria-hidden="true"></div>
         <a class="spot spot-bs" href="#ballsort" data-game="ballsort"><span class="label">Ball Sort Moods</span></a>
-      </div>
-      <div class="layer l4" data-depth="0.7">
-        <picture><source media="(max-width: 700px)" srcset="/img/town/ph_4_cafe.webp"><img class="bld" src="/img/town/he_4_cafe.webp" alt="" decoding="async"></picture>
         <a class="spot spot-tc" href="#tile" data-game="tile"><span class="label">Tile Café Trip</span></a>
+        <a class="spot spot-sg" href="#sandgates" data-game="sandgates"><span class="label">Sand Gates <em>soon</em></span></a>
+        <a class="spot spot-ms" href="#smash" data-game="smash"><span class="label">Moods Smash <em>soon</em></span></a>
+        <a class="spot spot-wt" href="#workshop" data-game="workshop"><span class="label">Workshop Train <em>soon</em></span></a>
       </div>
-      <div class="layer l5" data-depth="0.8">
-        <picture><source media="(max-width: 700px)" srcset="/img/town/ph_5_jarshop.webp"><img class="bld" src="/img/town/he_5_jarshop.webp" alt="" decoding="async"></picture>
-        <a class="spot spot-ms" href="#smash" data-game="smash"><span class="label">Moods Smash</span></a>
-      </div>
-      <div class="layer l6" data-depth="1">
-        <picture><source media="(max-width: 700px)" srcset="/img/town/ph_6_ground.webp"><img src="/img/town/he_6_ground.webp" alt="" decoding="async"></picture>
+      <div class="layer l7" data-depth="0.64">
+        <picture><source media="(max-width: 700px)" srcset="/img/town2/ph_7_front.webp"><img src="/img/town2/he_7_front.webp" alt="" decoding="async"></picture>
       </div>
     </div>
-    <a class="btn glow" href="#games">Meet our games</a>
   </div>
   <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 90 480 0 720 30 C 960 60 1200 10 1440 40 L1440 80 L0 80 Z"/></svg>
 </section>
@@ -165,13 +171,97 @@
     </div>
   </article>
 
+  <!-- SAND GATES -->
+  <article class="game flip has-peek" id="sandgates" data-game="sandgates">
+    <img class="peek" src="/img/town2/ch_peek_scoop.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <a class="stage stage-sg" data-play href="/sandgates/" aria-label="See Sand Gates">
+      <img loading="lazy" decoding="async" class="sg-spout" src="/img/town2/sp_spout.webp" alt="" aria-hidden="true">
+      <span class="sg-tube t1" aria-hidden="true">
+        <img loading="lazy" decoding="async" src="/img/town2/sp_tube_back.webp" alt="">
+        <span class="sg-fill"><i></i></span>
+        <img loading="lazy" decoding="async" src="/img/town2/sp_tube_front.webp" alt="">
+        <img loading="lazy" decoding="async" class="sg-line" src="/img/town2/sp_line_mark.webp" alt="">
+      </span>
+      <span class="sg-tube t2" aria-hidden="true">
+        <img loading="lazy" decoding="async" src="/img/town2/sp_tube_back.webp" alt="">
+        <span class="sg-fill"><i></i></span>
+        <img loading="lazy" decoding="async" src="/img/town2/sp_tube_front.webp" alt="">
+        <img loading="lazy" decoding="async" class="sg-line" src="/img/town2/sp_line_mark.webp" alt="">
+      </span>
+      <canvas class="sg-grains" aria-hidden="true"></canvas>
+      <img loading="lazy" decoding="async" class="sg-gate" src="/img/town2/sp_gate.webp" alt="" aria-hidden="true">
+      <span class="sg-frame" aria-hidden="true">
+        <img loading="lazy" decoding="async" class="boat b0" src="/img/town2/sp_boat_sand.webp" alt="">
+        <img loading="lazy" decoding="async" class="boat b1" src="/img/town2/sp_boat_alive_1.webp" alt="">
+        <img loading="lazy" decoding="async" class="boat b2" src="/img/town2/sp_boat_alive_2.webp" alt="">
+      </span>
+      <span class="burst" aria-hidden="true"></span>
+      <span class="bubble" aria-hidden="true">It's alive!</span>
+      <span class="hint" aria-hidden="true">Tap me!</span>
+    </a>
+    <div class="info">
+      <div class="head">
+        <img loading="lazy" decoding="async" class="icon" src="/img/sandgates-icon.webp" alt="Sand Gates icon">
+        <div><h2>Sand Gates</h2><span class="tag">Coming soon</span></div>
+      </div>
+      <p>Pour coloured sand, flip the golden gates to send it into the right tubes, and watch your sand become a picture that comes alive. Scoop, your little sand guide, helps you along.</p>
+      <div class="btns">
+        <a class="btn store" data-play href="/sandgates/">See the game</a>
+        <span class="btn off">Google Play: soon</span>
+        <span class="btn off">App Store: soon</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- THE WORKSHOP TRAIN (store name not chosen yet) -->
+  <article class="game has-peek three" id="workshop" data-game="workshop">
+    <img class="peek pk1" src="/img/town2/ch_peek_sparky.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="peek pk2" src="/img/town2/ch_peek_chip.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="peek pk3" src="/img/town2/ch_peek_splash.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <a class="stage stage-wt" data-play href="/workshop/" aria-label="See the Workshop Train">
+      <img loading="lazy" decoding="async" class="wt-plate" src="/img/town2/sp_plate_dog.webp" alt="" aria-hidden="true">
+      <svg class="wt-cut" viewBox="0 0 1600 1200" aria-hidden="true"><polyline class="wt-line" points=""/><line class="wt-beam" x1="0" y1="0" x2="0" y2="0"/></svg>
+      <img loading="lazy" decoding="async" class="wt-ball" src="/img/town2/sp_ball.webp" alt="" aria-hidden="true">
+      <span class="wt-dog" aria-hidden="true">
+        <img loading="lazy" decoding="async" class="d0" src="/img/town2/sp_dog_cut.webp" alt="">
+        <img loading="lazy" decoding="async" class="d1" src="/img/town2/sp_dog_wag.webp" alt="">
+        <img loading="lazy" decoding="async" class="d2" src="/img/town2/sp_dog_run_1.webp" alt="">
+        <img loading="lazy" decoding="async" class="d3" src="/img/town2/sp_dog_run_2.webp" alt="">
+      </span>
+      <span class="wt-arm" aria-hidden="true">
+        <img loading="lazy" decoding="async" class="a-shoulder" src="/img/town2/sp_arm_sparky_shoulder.webp" alt="">
+        <img loading="lazy" decoding="async" class="a-upper" src="/img/town2/sp_arm_sparky_upper.webp" alt="">
+        <img loading="lazy" decoding="async" class="a-forearm" src="/img/town2/sp_arm_sparky_forearm.webp" alt="">
+        <img loading="lazy" decoding="async" class="a-head" src="/img/town2/sp_arm_sparky_head.webp" alt="">
+        <img loading="lazy" decoding="async" class="a-elbow" src="/img/town2/sp_arm_sparky_elbow.webp" alt="">
+        <img loading="lazy" decoding="async" class="a-wrist" src="/img/town2/sp_arm_sparky_wrist.webp" alt="">
+      </span>
+      <span class="wt-sparks" aria-hidden="true"></span>
+      <span class="bubble" aria-hidden="true">Fetch!</span>
+      <span class="hint" aria-hidden="true">Tap me!</span>
+    </a>
+    <div class="info">
+      <div class="head">
+        <img loading="lazy" decoding="async" class="icon round" src="/img/town2/ch_peek_sparky.webp" alt="Sparky">
+        <div><h2>The Workshop Train</h2><span class="tag">Coming soon</span></div>
+      </div>
+      <p>All aboard with Sparky, Chip and Splash. Cut a shape out of metal, then watch it come alive and try its job. A careful cut makes a dog that fetches; a wobbly one makes something funny.</p>
+      <div class="btns">
+        <a class="btn store" data-play href="/workshop/">See the game</a>
+        <span class="btn off">Google Play: soon</span>
+        <span class="btn off">App Store: soon</span>
+      </div>
+    </div>
+  </article>
+
   <!-- WHY YOU'LL LOVE OUR GAMES -->
   <section class="why has-peek" aria-labelledby="why-h">
     <img class="peek" src="/img/town/peek_snug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <h3 id="why-h">Why you'll love our games</h3>
     <div class="why-row">
       <div class="why-item"><img loading="lazy" decoding="async" src="/img/town/ba_relax.webp" alt=""><h4>Play at your own pace</h4><p>No timers, no pressure. Relax whenever you like.</p></div>
-      <div class="why-item"><img loading="lazy" decoding="async" src="/img/town/ba_characters.webp" alt=""><h4>Characters you'll love</h4><p>The cheeky Moods, and chefs from all over the world.</p></div>
+      <div class="why-item"><img loading="lazy" decoding="async" src="/img/town/ba_characters.webp" alt=""><h4>Characters you'll love</h4><p>The cheeky Moods, chefs from all over the world, and new friends on the way.</p></div>
+      <div class="why-item"><img loading="lazy" decoding="async" src="/img/town2/ba_alive.webp" alt=""><h4>Creations that come alive</h4><p>Pour a sand picture or cut a shape, and watch it wake up.</p></div>
       <div class="why-item"><img loading="lazy" decoding="async" src="/img/town/ba_levels.webp" alt=""><h4>Thousands of levels</h4><p>Over 6,000 puzzles to solve across our games.</p></div>
     </div>
   </section>
@@ -193,7 +283,7 @@
 <div class="town-footer" aria-hidden="true"><img loading="lazy" decoding="async" src="/img/town/footer.webp" alt=""></div>
 <footer class="bottom"><div class="wrap">
   <span>© 2026 YouJavu</span>
-  <span><a href="/ballsortmoods/privacy.html">Ball Sort Moods privacy</a> · <a href="/tilecafetrip/privacy.html">Tile Café Trip privacy</a> · <a href="/moodssmash/privacy.html">Moods Smash privacy</a> · <a href="/youjavu/privacy.html">YouJavu privacy</a> · <a href="/support.html">Support</a></span>
+  <span><a href="/ballsortmoods/privacy.html">Ball Sort Moods privacy</a> · <a href="/tilecafetrip/privacy.html">Tile Café Trip privacy</a> · <a href="/moodssmash/privacy.html">Moods Smash privacy</a> · <a href="/sandgates/privacy.html">Sand Gates privacy</a> · <a href="/youjavu/privacy.html">YouJavu privacy</a> · <a href="/support.html">Support</a></span>
 </div></footer>
 
 <script src="/home.js" defer></script>

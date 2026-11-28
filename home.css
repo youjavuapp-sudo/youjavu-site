@@ -235,33 +235,27 @@ main#games { padding-top: 30px; }
   -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, #000 14%), linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); mask-composite: intersect; }
 /* the ground, buildings and track melt away at the far sides too (only inside the extra picture at the edges) */
 .town .lt > picture > img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5.5%, #000 94.5%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 5.5%, #000 94.5%, transparent 100%); }
-.town .l1 img { animation: drift 38s ease-in-out infinite alternate;
-  -webkit-mask-image: linear-gradient(90deg, transparent 4.8%, #000 7%, #000 93%, transparent 95.2%); mask-image: linear-gradient(90deg, transparent 4.8%, #000 7%, #000 93%, transparent 95.2%); }
-.town .l7 img { -webkit-mask-image: linear-gradient(90deg, transparent 6.2%, #000 7.6%, #000 92.4%, transparent 93.8%); mask-image: linear-gradient(90deg, transparent 6.2%, #000 7.6%, #000 92.4%, transparent 93.8%); }
+.town .l1 img { animation: drift 38s ease-in-out infinite alternate; }
 @keyframes drift { from { transform: translateX(-1.5%); } to { transform: translateX(1.5%); } }
 /* computer: the town is narrower than the screen, so the sky and clouds fade out more gently at the sides */
 @media (min-width: 701px) {
   .town .l0 img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%), linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0, #000 14%), linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); }
-  .town .l1 img { -webkit-mask-image: linear-gradient(90deg, transparent 4.8%, #000 14%, #000 86%, transparent 95.2%); mask-image: linear-gradient(90deg, transparent 4.8%, #000 14%, #000 86%, transparent 95.2%); }
+  .town .l1 img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+  .town .l7 img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5.5%, #000 94.5%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 5.5%, #000 94.5%, transparent 100%); }
 }
 /* the cart rides the coaster track; JS moves it */
 .town img.cart { position: absolute; left: 0; top: 0; width: 11.5%; height: auto; max-width: none; transform-origin: 50% 95.5%; opacity: 0; transition: opacity .35s; }
 .town img.cart.on { opacity: 1; }
 
-/* Inside the Sand Gates tower (behind the tower picture) and its moving parts (in front of it) */
-.tower-group { position: absolute; left: 66.0833%; top: 16.963%; width: 14.5125%; height: 64.5%; }
+/* The Sand Gates tower's moving parts, over Astra's tower (her cream picture backing and dark chute glass are painted into the tower) */
+.tower-group { position: absolute; left: 66.0833%; top: 20.6667%; width: 14.5125%; height: 64.5%; }
 .tower-group > * { position: absolute; display: block; max-width: none; }
 .tower-group img { -webkit-user-drag: none; user-select: none; }
-/* Until Astra's mv_picture_back / mv_chute_back arrive: a cream paper behind the picture frame and dark glass behind the chute */
-.pic-back { left: 32.8%; top: 64.25%; width: 34.3%; height: 10.1%;
-  background: radial-gradient(120% 90% at 50% 35%, #fff8e4 0%, #fbe9c4 60%, #efd29b 100%);
-  box-shadow: inset 0 0 .6vw rgba(120, 70, 20, .35); }
-.chute-back { left: 41.4%; top: 26.6%; width: 16.4%; height: 33%;
-  background: linear-gradient(90deg, #120c33 0%, #2a1f62 30%, #34287a 50%, #2a1f62 70%, #120c33 100%);
-  box-shadow: inset 0 0 .8vw rgba(0, 0, 0, .6); }
-.tower-group.has-art .pic-back, .tower-group.has-art .chute-back { display: none; }
 .sand-sky { pointer-events: none; }
+/* Scoop leans out from behind the tower: the tower's own shape hides the rest of him */
+.scoop { overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.scoop img { position: absolute; max-width: none; opacity: 0; }
 .pic { overflow: hidden; }
 .pic .sandbg { position: absolute; inset: 0;
   background: radial-gradient(circle at 30% 40%, rgba(255,255,255,.55) 0 1px, transparent 1.5px) 0 0 / 5px 4px,
@@ -294,7 +288,7 @@ main#games { padding-top: 30px; }
 .train.clickable { pointer-events: auto; cursor: pointer; }
 .spot-bs { left: 14%; top: 22%; width: 11%; height: 57%; }
 .spot-tc { left: 36%; top: 23%; width: 30%; height: 55%; }
-.spot-sg { left: 67.8%; top: 18%; width: 11%; height: 61%; }
+.spot-sg { left: 67.8%; top: 21.5%; width: 11%; height: 58%; }
 .spot-ms { left: 80%; top: 54%; width: 18.5%; height: 26%; }
 .spot-wt { left: 19%; top: 64%; width: 18%; height: 21%; }
 .town .label {
@@ -317,8 +311,6 @@ main#games { padding-top: 30px; }
   .town img.cart { width: 15%; }
   .tower-group { left: 65.648%; top: 30.625%; width: 25.481%; height: 43%; }
   .train { left: 0; top: 79.75%; width: 84.622%; height: 15.68%; }
-  .town .l7 img { -webkit-mask-image: none; mask-image: none; }
-  .town .l1 img { -webkit-mask-image: linear-gradient(90deg, transparent 8.8%, #000 15%, #000 86%, transparent 92.1%); mask-image: linear-gradient(90deg, transparent 8.8%, #000 15%, #000 86%, transparent 92.1%); }
   .spot-bs { left: 5%; top: 33%; width: 19%; height: 40%; }
   .spot-tc { left: 19%; top: 46%; width: 50%; height: 27%; }
   .spot-sg { left: 70%; top: 31%; width: 18%; height: 40%; }
@@ -363,7 +355,7 @@ main#games { padding-top: 30px; }
 
 /* Footer: the town goes to sleep */
 .town-footer { position: relative; margin-top: 10px; line-height: 0; }
-.town-footer img { display: block; width: 100%; height: clamp(170px, 21.7vw, 520px); object-fit: cover; object-position: 55% 100%; }
+.town-footer img { display: block; width: 100%; height: clamp(170px, 21.7vw, 520px); object-fit: cover; object-position: 43% 100%; }
 .town-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16%; z-index: 1; background: linear-gradient(180deg, #f4f8ff, rgba(244,248,255,0)); }
 .town-footer::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(180deg, rgba(29,18,64,0), #1d1240); }
 body.home footer.bottom { background: #1d1240; color: #b9acf0; margin-top: 0; border-top: 0; }

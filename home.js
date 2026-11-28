@@ -405,12 +405,15 @@
   if (!town) return;
 
   // Piece boxes inside Astra's PNGs: [x, y, w, h, canvasW, canvasH] (written by convert_w2.py)
-  var MV = /*MV-BEGIN*/{"mv_loco":[96,62,768,644,960,896],"mv_carriage_metal":[71,62,626,644,768,896],"mv_carriage_wood":[107,62,554,644,768,896],"mv_carriage_water":[94,62,579,644,768,896],"mv_coupling_length_299":[3,13,293,37,299,64],"mv_coupling_length_310":[3,13,304,37,310,64],"mv_coupling_length_333":[3,13,327,37,333,64],"mv_wheel_large":[0,0,256,256,256,256],"mv_wheel_small":[0,0,192,192,192,192],"mv_steam_1":[95,163,65,70,256,256],"mv_steam_2":[65,112,121,121,256,256],"mv_steam_3":[32,59,188,174,256,256],"mv_window_glow_loco":[602,228,206,205,960,896],"mv_window_glow_metal":[155,252,456,254,768,896],"mv_window_glow_wood":[178,242,407,267,768,896],"mv_window_glow_water":[154,257,455,253,768,896],"mv_sparky_wave":[209,252,371,254,768,896],"mv_chip_wave":[222,243,362,266,768,896],"mv_splash_wave":[171,257,438,253,768,896],"mv_gate_1":[96,22,64,139,256,256],"mv_chute_front":[7,0,13,550,128,550],"mv_sandcat_sand":[70,34,500,388,640,440],"mv_sandcat_alive_1":[71,38,498,384,640,440],"mv_sandcat_alive_2":[49,49,543,373,640,440],"mv_sandcat_alive_3":[101,37,439,385,640,440],"mv_scoop_peek":[40,15,240,290,320,320],"mv_scoop_wave":[15,19,290,283,320,320],"win_loco":[604,230,202,201],"win_carriage_metal":[157,254,452,250],"win_carriage_wood":[180,244,403,263],"win_carriage_water":[156,259,451,249]}/*MV-END*/;
+  var MV = /*MV-BEGIN*/{"mv_loco":[96,62,768,644,960,896],"mv_carriage_metal":[71,62,626,644,768,896],"mv_carriage_wood":[107,62,554,644,768,896],"mv_carriage_water":[94,62,579,644,768,896],"mv_coupling_length_299":[3,13,293,37,299,64],"mv_coupling_length_310":[3,13,304,37,310,64],"mv_coupling_length_333":[3,13,327,37,333,64],"mv_wheel_large":[0,0,256,256,256,256],"mv_wheel_small":[0,0,192,192,192,192],"mv_steam_1":[95,163,65,70,256,256],"mv_steam_2":[65,112,121,121,256,256],"mv_steam_3":[32,59,188,174,256,256],"mv_window_glow_loco":[602,228,206,205,960,896],"mv_window_glow_metal":[155,252,456,254,768,896],"mv_window_glow_wood":[178,242,407,267,768,896],"mv_window_glow_water":[154,257,455,253,768,896],"mv_sparky_wave":[209,252,371,254,768,896],"mv_chip_wave":[222,243,362,266,768,896],"mv_splash_wave":[171,257,438,253,768,896],"mv_gate_1":[96,22,64,139,256,256],"mv_chute_front":[0,5,128,539,128,550],"mv_sandcat_sand":[70,34,500,388,640,440],"mv_sandcat_alive_1":[71,38,498,384,640,440],"mv_sandcat_alive_2":[49,49,543,373,640,440],"mv_sandcat_alive_3":[101,37,439,385,640,440],"mv_scoop_peek":[0,5,194,243,320,320],"mv_scoop_wave":[0,8,189,237,320,320],"mv_scoop_peek_left":[126,5,194,243,320,320],"mv_scoop_wave_left":[131,8,189,237,320,320],"win_loco":[604,230,202,201],"win_carriage_metal":[157,254,452,250],"win_carriage_wood":[180,244,403,263],"win_carriage_water":[156,259,451,249],"scoopbox_right":[440,990,200,180],"scoopbox_left":[0,410,200,180]}/*MV-END*/;
 
   // Astra's layouts (PLACEMENT_W2.json): picture size, train group, sand tower group, how far the train starts
   var LAY = {
-    desk: { W: 2400, H: 1350, train: [600, 959, 0.42], tower: [1586, 229, 0.54421768707483], start: 2400 + 192, ride: 5.2, scoop: false }, // Scoop is off for now: the parked train hides the only spot where he can stand (turn on with Astra's fix)
-    phone: { W: 1080, H: 1600, train: [0, 1276, 0.28], tower: [709, 490, 0.43], start: 1080 + 86, ride: 4.4, scoop: false }
+    // scoop: which side of the tower Scoop leans out of, Astra's spot on the tower [x, y] and his pivot
+    desk: { W: 2400, H: 1350, train: [600, 959, 0.42], tower: [1586, 279, 0.54421768707483], start: 2400 + 192, ride: 5.2,
+            scoop: { side: 'right', at: [499, 1100], pivot: [0, 160], files: ['mv_scoop_peek', 'mv_scoop_wave'] } },
+    phone: { W: 1080, H: 1600, train: [0, 1276, 0.28], tower: [709, 490, 0.43], start: 1080 + 86, ride: 4.4,
+            scoop: { side: 'left', at: [148, 520], pivot: [320, 160], files: ['mv_scoop_peek_left', 'mv_scoop_wave_left'] } }
   };
   var TW = 3264, TH = 896; // train canvas
   var lay = phoneQ.matches ? LAY.phone : LAY.desk, tag = phoneQ.matches ? 'p' : 'd';
@@ -509,19 +512,15 @@
   }
 
   // ---------------- the Sand Gates tower ----------------
-  var under = document.getElementById('sandUnder'), over = document.getElementById('sandOver');
+  var over = document.getElementById('sandOver');
   var S = { cv: null, ctx: null, grains: [], piles: null, fill: 0, phase: 'wait', t: 0, gates: [], cats: [], scoop: null };
   var CHUTE = [271, 363], GATES = [[267, 520, 90, 180], [367, 700, -90, -180], [267, 875, 90, 180]]; // hub x, y, closed angle, open angle
   var PICT = [213, 1031, 216, 156], CV = [205, 410, 230, 790]; // picture opening and the grain canvas (tower pixels)
   function buildTower() {
-    each(under.querySelectorAll('.pic, canvas'), function (n) { n.remove(); });
     over.innerHTML = '';
     var PW = 640, PH = 1600;
-    // Astra's own backing pieces win over the code-drawn cream paper and dark glass, once they exist
-    if (MV.mv_picture_back && MV.mv_chute_back) {
-      under.classList.add('has-art');
-      piece(under, 'mv_picture_back', 0, 0, PW, PH); piece(under, 'mv_chute_back', 0, 0, PW, PH);
-    }
+    // Astra painted the cream picture backing and the dark chute glass into the tower itself,
+    // so the picture (sand + cat) and the grains are drawn on top of it, inside the openings only.
     var p = document.createElement('div'); p.className = 'pic';
     place(p, PICT[0], PICT[1], PICT[2], PICT[3], PW, PH);
     var bg = document.createElement('span'); bg.className = 'sandbg'; p.appendChild(bg);
@@ -532,10 +531,10 @@
       p.appendChild(el); return el;
     });
     var tw = document.createElement('span'); tw.className = 'twinkle'; p.appendChild(tw);
-    under.appendChild(p); S.pic = p;
+    over.appendChild(p); S.pic = p;
     var cv = document.createElement('canvas'); cv.className = 'sand-sky';
     place(cv, CV[0], CV[1], CV[2], CV[3], PW, PH);
-    under.appendChild(cv); S.cv = cv; S.ctx = cv.getContext('2d');
+    over.appendChild(cv); S.cv = cv; S.ctx = cv.getContext('2d');
     // gates and the front glass of the chute, in front of the tower
     S.gates = GATES.map(function (g) {
       var b = MV.mv_gate_1, el = img('mv_gate_1');
@@ -546,24 +545,23 @@
       return { el: el, x: g[0], y: g[1], closed: g[2], open: g[3], isOpen: false, a: g[2] };
     });
     piece(over, 'mv_chute_front', 253, 410, PW, PH);
-    // Scoop (computer only): stands on the cobbles and leans out from behind the tower; the tower edge hides his left side
+    // Scoop leans out from behind the tower (Astra's spot): computer on the right side, phone on the left side.
+    // He sits in a small box over the town, masked by the tower's own shape, so the tower always hides the rest of him.
     S.scoop = null;
-    if (lay.scoop) {
+    var sc = lay.scoop, box = sc && MV['scoopbox_' + sc.side];
+    if (box && MV[sc.files[0]] && MV[sc.files[1]]) {
       var wrap = document.createElement('div'); wrap.className = 'scoop';
-      var X0 = 500, Y0 = 1290, WW = 210, WH = 240;
-      place(wrap, X0, Y0, WW, WH, PW, PH);
-      wrap.style.clipPath = 'polygon(0.5% 0, 100% 0, 100% 100%, 15.2% 100%, 15.2% 75%, 0.5% 75%)';
-      var s = 0.65, px = 568, py = 1527; // feet on the ground beside the tower
-      var poses = ['mv_scoop_peek', 'mv_scoop_wave'].map(function (n) {
+      place(wrap, box[0], box[1], box[2], box[3], PW, PH);
+      var mask = 'url(/img/town2/mask_scoop_' + sc.side + '.png)';
+      wrap.style.webkitMaskImage = mask; wrap.style.maskImage = mask;
+      var s = 0.65, x0 = sc.at[0] - sc.pivot[0] * s, y0 = sc.at[1] - sc.pivot[1] * s;
+      var poses = sc.files.map(function (n) {
         var b = MV[n], el = img(n);
-        // flipped, so his hand holds the tower edge and the waving hand is on the open side
-        var left = px - (b[0] + b[2] - 160) * s;
-        place(el, left - X0, py - (300 - b[1]) * s - Y0, b[2] * s, b[3] * s, WW, WH);
-        el.style.transform = 'scaleX(-1)'; el.style.transformOrigin = '50% 100%';
+        place(el, x0 + b[0] * s - box[0], y0 + b[1] * s - box[1], b[2] * s, b[3] * s, box[2], box[3]);
         wrap.appendChild(el); return el;
       });
       over.appendChild(wrap);
-      S.scoop = { wrap: wrap, peek: poses[0], wave: poses[1] };
+      S.scoop = { wrap: wrap, peek: poses[0], wave: poses[1], dir: sc.side === 'right' ? -1 : 1 };
       scoopShow(false);
     }
     sizeSand();
@@ -606,25 +604,24 @@
     if (S.ctx) { S.ctx.setTransform(1, 0, 0, 1, 0, 0); S.ctx.clearRect(0, 0, S.cv.width, S.cv.height); }
     if (S.scoop) scoopShow(true, true);
   }
-  function scoopShow(on, instant) {
+  function scoopShow(on, instant) { // he slides out from behind the tower (peek), then waves
     var sc = S.scoop; if (!sc) return;
     sc.peek.getAnimations().forEach(function (a) { a.cancel(); });
     sc.wave.getAnimations().forEach(function (a) { a.cancel(); });
-    sc.peek.style.opacity = on ? 0 : 1; sc.wave.style.opacity = on ? 1 : 0;
-    var hidden = 'translateX(-62%) scaleX(-1)', shown = 'translateX(0) scaleX(-1)';
-    if (!on) { sc.peek.style.transform = hidden; sc.wave.style.transform = hidden; return; }
-    if (instant || calm) { sc.wave.style.transform = shown; sc.peek.style.transform = shown; return; }
-    // lean out with the peek pose, then wave
-    sc.peek.style.opacity = 1; sc.wave.style.opacity = 0;
-    sc.peek.animate([{ transform: hidden }, { transform: 'translateX(4%) scaleX(-1)', offset: 0.7 }, { transform: shown }], { duration: 700, easing: 'ease-out', fill: 'forwards' });
-    setTimeout(function () { sc.peek.style.opacity = 0; sc.wave.style.opacity = 1; sc.wave.style.transform = shown; scoopWave(); }, 1000);
+    clearTimeout(sc.t);
+    var hidden = 'translateX(' + (sc.dir * 100) + '%)', out = 'translateX(' + (-sc.dir * 4) + '%)', shown = 'translateX(0)';
+    if (!on) { sc.peek.style.opacity = 0; sc.wave.style.opacity = 0; sc.peek.style.transform = hidden; sc.wave.style.transform = hidden; return; }
+    if (instant || calm) { sc.peek.style.opacity = 0; sc.wave.style.opacity = 1; sc.wave.style.transform = shown; return; }
+    sc.peek.style.opacity = 1; sc.wave.style.opacity = 0; sc.peek.style.transform = shown;
+    sc.peek.animate([{ transform: hidden }, { transform: out, offset: 0.7 }, { transform: shown }], { duration: 750, easing: 'ease-out' });
+    sc.t = setTimeout(function () { sc.peek.style.opacity = 0; sc.wave.style.opacity = 1; sc.wave.style.transform = shown; scoopWave(); }, 1100);
   }
-  function scoopWave() {
-    var sc = S.scoop; if (!sc || calm) return;
+  function scoopWave() { // a little hop; no tilting, so his straight side stays hidden behind the tower edge
+    var sc = S.scoop; if (!sc || calm || sc.wave.style.opacity !== '1') return;
     sc.wave.animate([
-      { transform: 'translateX(0) scaleX(-1) rotate(0deg)' }, { transform: 'translateX(0) scaleX(-1) rotate(5deg)', offset: 0.25 },
-      { transform: 'translateX(0) scaleX(-1) rotate(-3deg)', offset: 0.5 }, { transform: 'translateX(0) scaleX(-1) rotate(5deg)', offset: 0.75 }, { transform: 'translateX(0) scaleX(-1) rotate(0deg)' }
-    ], { duration: 1300, easing: 'ease-in-out' });
+      { transform: 'translateY(0)' }, { transform: 'translateY(-5%)', offset: 0.2 }, { transform: 'translateY(0)', offset: 0.4 },
+      { transform: 'translateY(-5%)', offset: 0.6 }, { transform: 'translateY(0)', offset: 0.8 }, { transform: 'translateY(0)' }
+    ], { duration: 1100, easing: 'ease-in-out' });
   }
   function wakeCat() {
     S.pic.classList.add('awake');
@@ -674,7 +671,7 @@
     if (t > 3.2) setFill(Math.max(S.fill, Math.min(1, S.fill + (want - S.fill) * 0.2)));
     else setFill(Math.max(S.fill, want * 0.97));
     if (t > 4.0 && (S.fill > 0.985 || t > 6.5) && !S.grains.some(function (p) { return p.rest < 0; })) {
-      setFill(1); S.phase = 'done'; S.grains = [];
+      setFill(1); S.phase = 'done'; S.grains = []; S.ctx.setTransform(1, 0, 0, 1, 0, 0); S.ctx.clearRect(0, 0, S.cv.width, S.cv.height);
       S.gates.forEach(function (gt, k) { gt.done = false; setTimeout(function () { gateTo(gt, false, 260); }, 250 + k * 180); });
       wakeCat();
     }
@@ -699,6 +696,8 @@
     var ctx = S.ctx; if (!ctx || S.phase !== 'pour') return;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, S.cv.width, S.cv.height);
     ctx.setTransform(S.k, 0, 0, S.k, -CV[0] * S.k, -CV[1] * S.k);
+    // grains show only inside the chute glass and the picture; between them they are inside the tower
+    ctx.save(); ctx.beginPath(); ctx.rect(267, 430, 100, 522); ctx.rect(PICT[0], PICT[1], PICT[2], PICT[3]); ctx.clip();
     var r = S.gr;
     for (var i = 0; i < S.grains.length; i++) {
       var p = S.grains[i]; if (p.wait > 0 && p.rest < 0 && p.y < 420) continue;
@@ -712,6 +711,7 @@
         ctx.fillStyle = c % 3 ? '#FFC56B' : '#E8CA88'; ctx.beginPath(); ctx.arc(x, y + j, r * 0.9, 0, 6.283); ctx.fill();
       }
     }
+    ctx.restore();
   }
 
   // ---------------- sounds: loaded only after the first tap, played only on tap ----------------

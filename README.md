@@ -12,6 +12,9 @@ privacy.html, terms.html    copies of the YouJavu app's policies, so old youjavu
 404.html                    not-found page (GitHub Pages uses it)
 app-ads.txt                 ad network line(s); must stay at the site root
 CNAME                       youjavu.com (GitHub Pages custom domain)
+sitemap.xml, robots.txt     for search engines; add every new public page to sitemap.xml
+favicon.ico, apple-touch-icon.png  the YJ studio logo (studio pages); game pages use their game icon
+img/share/                  1200x630 share pictures (Open Graph), one per game
 img/                        WebP images made from the games' screenshots and Astra's art
 media/                      game trailers (720x1280 MP4, about 3 MB) and their poster pictures
 ```

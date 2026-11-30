@@ -348,6 +348,7 @@
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('a[data-play]');
     if (!link || calm) return;
+    if (!link.classList.contains('stage')) return; // buttons open the store or page at once; only the picture plays first
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var game = link.closest('.game');
     var stage = game && game.querySelector('.stage');
